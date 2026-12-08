@@ -66,3 +66,13 @@
   .fx-genie.fx-pre,.fx-clip.fx-pre,.fx-iris.fx-pre{opacity:1;transform:none;clip-path:none}
   .fx-book-inner{animation:none}
 }
+
+/* ---------- 7. Blood-vessel tunnel (homepage bottom) ---------- */
+.fx-tunnel{position:relative;height:min(78vh,560px);min-height:420px;background:radial-gradient(circle at 50% 50%,#3b0a14 0%,#1a0710 45%,#0b1b30 100%);overflow:hidden;color:#fff;padding:0!important;display:grid;place-items:center;text-align:center}
+.fx-tunnel canvas{position:absolute;inset:0;width:100%;height:100%}
+.fx-tunnel-copy{position:relative;z-index:2;padding:26px;max-width:560px}
+.fx-tunnel-copy .eyebrow{color:#fda4af}
+.fx-tunnel-copy h2{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.15;margin:10px 0 10px;letter-spacing:-1px;text-shadow:0 4px 24px #000a}
+.fx-tunnel-copy p{color:#fbe4e8;margin:0 0 22px;text-shadow:0 2px 12px #000a}
+.fx-tunnel-copy .actions{justify-content:center;margin-top:0}
+.fx-tunnel-copy .btn.secondary{border-color:#fda4af88;background:#0b1b3080}
