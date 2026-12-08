@@ -1,0 +1,68 @@
+/* MedEduWithDrMeet interactive effects — original, lightweight, no libraries.
+   Everything degrades to a normal static page when JS is off or the visitor prefers reduced motion. */
+
+/* ---------- 1. Liquid lens reveal + 3. flickable cells (hero) ---------- */
+.hero{position:relative;isolation:isolate}
+.hero>.wrap{position:relative;z-index:2}
+.fx-cells{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.fx-lens{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .4s;
+  --x:-300px;--y:-300px;--r:130px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Cpath d='M0 60h70l10-22 12 50 14-78 12 62 8-12h114' fill='none' stroke='%235eead4' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/240px 120px,
+    linear-gradient(#5eead41f 1px,transparent 1px) 0 0/24px 24px,
+    linear-gradient(90deg,#5eead41f 1px,transparent 1px) 0 0/24px 24px,
+    radial-gradient(circle at center,#0f766e55,#0b1b30cc);
+  -webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 55%,transparent 100%);
+          mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 55%,transparent 100%)}
+.fx-lens.on{opacity:1}
+.fx-lens-ring{position:absolute;z-index:1;pointer-events:none;width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1) 0 0 calc(var(--r)*-1);
+  border-radius:50%;border:1px solid #8ce8dc55;box-shadow:0 0 40px #14b8a633 inset;opacity:0;transition:opacity .4s;--r:130px}
+.fx-lens-ring.on{opacity:1}
+.fx-hint{position:absolute;right:20px;bottom:14px;z-index:2;font-size:.75rem;color:#8ce8dc;opacity:.8;letter-spacing:.5px}
+
+/* ---------- 5. Genie scroll (article topic cards) ---------- */
+.fx-genie{transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.9,.25,1),clip-path .9s cubic-bezier(.2,.9,.25,1),opacity .6s}
+.fx-genie.fx-pre{opacity:0;transform:perspective(700px) translateY(90px) rotateX(28deg) scale(.55,.25);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
+.fx-genie.fx-in{opacity:1;transform:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+
+/* ---------- 8. Clip-path reveals ---------- */
+.fx-clip{transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+.fx-clip.fx-pre{clip-path:inset(0 100% 0 0)}
+.fx-clip.fx-in{clip-path:inset(0 0 0 0)}
+.fx-iris{transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+.fx-iris.fx-pre{clip-path:circle(0% at 50% 50%)}
+.fx-iris.fx-in{clip-path:circle(75% at 50% 50%)}
+
+/* ---------- 9. Cylinder carousel (Shorts) ---------- */
+.fx-cyl-stage{position:relative;height:340px;perspective:1100px;overflow:hidden;margin:10px 0 6px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.fx-cyl-stage.dragging{cursor:grabbing}
+.fx-cyl{position:absolute;left:50%;top:20px;width:0;height:0;transform-style:preserve-3d}
+.fx-cyl-card{position:absolute;width:150px;height:266px;margin-left:-75px;border-radius:14px;overflow:hidden;background:#0b1b30;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 30px #10233f33;color:#fff;text-decoration:none;display:block}
+.fx-cyl-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.fx-cyl-card span{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 10px;font-size:.8rem;font-weight:700;line-height:1.3;background:linear-gradient(transparent,#0b1b30ee)}
+.fx-cyl-help{color:var(--muted);font-size:.85rem;text-align:center;margin:0 0 6px}
+/* no-JS / reduced-motion fallback: a simple swipe row */
+.fx-cyl-stage.static{height:auto;perspective:none;overflow-x:auto;cursor:auto}
+.fx-cyl-stage.static .fx-cyl{position:static;width:auto;height:auto;display:flex;gap:14px;transform:none!important;padding:4px 2px 14px}
+.fx-cyl-stage.static .fx-cyl-card{position:relative;margin:0;flex:0 0 150px;transform:none!important}
+@media(max-width:600px){.fx-cyl-stage{height:300px}.fx-cyl-card{width:128px;height:228px;margin-left:-64px}}
+
+/* ---------- 6. 3D flip PDF books (library) ---------- */
+.fx-book{width:96px;height:128px;perspective:600px;cursor:pointer;flex:none}
+.fx-book-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.4,.4,1);transform:rotateY(-24deg) rotateX(6deg);animation:fxFloat 5s ease-in-out infinite}
+.fx-book:hover .fx-book-inner,.fx-book.flipped .fx-book-inner{transform:rotateY(-180deg) rotateX(4deg);animation:none}
+.fx-face{position:absolute;inset:0;border-radius:4px 10px 10px 4px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:12px 10px;display:flex;flex-direction:column;justify-content:space-between;font-weight:800;line-height:1.15;overflow:hidden}
+.fx-front{background:linear-gradient(150deg,var(--c1),var(--c2));color:#fff;font-size:.72rem;box-shadow:inset 6px 0 0 #00000022}
+.fx-front small{font-size:.55rem;letter-spacing:1.5px;opacity:.85}
+.fx-back{transform:rotateY(180deg);background:#fff;border:1px solid #d8eee9;color:#0f766e;font-size:.62rem;align-items:center;justify-content:center;text-align:center;gap:6px}
+.fx-back b{font-size:1.3rem}
+.fx-spine{position:absolute;top:0;left:0;width:18px;height:100%;background:var(--c2);transform-origin:left;transform:rotateY(90deg) translateX(-18px);filter:brightness(.75)}
+@keyframes fxFloat{0%,100%{transform:rotateY(-24deg) rotateX(6deg) translateY(0)}50%{transform:rotateY(-14deg) rotateX(2deg) translateY(-5px)}}
+.pdf-card.has-book{grid-template-columns:96px 1fr}
+@media(max-width:600px){.pdf-card.has-book{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){
+  .fx-genie.fx-pre,.fx-clip.fx-pre,.fx-iris.fx-pre{opacity:1;transform:none;clip-path:none}
+  .fx-book-inner{animation:none}
+}
