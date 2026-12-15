@@ -6,7 +6,7 @@ Dr Meet can reorder, add or delete lines here at any time.
 
 ## Shorts without an article yet
 - [x] Breathing terms: tachypnoea, bradypnoea, dyspnoea, apnoea — Short mDSuQgIyqH0 (cat: body, tags: concept) — drafted 2026-12-11
-- [ ] Broken heart syndrome (takotsubo) — Short ylVb0mfYq0c (cat: heart, tags: concept)
+- [x] Broken heart syndrome (takotsubo) — Short ylVb0mfYq0c (cat: heart, tags: concept) — drafted 2026-12-15
 - [ ] Pink urine or no urine: 5 urinary terms (anuria, oliguria, polyuria, dysuria, haematuria) — Short 5iVkUPBzE-0 (cat: organ, tags: concept)
 - [ ] Air in a vein (air embolism): can it kill you? — Short xdbqT8e1mkg (cat: body, tags: concept)
 - [ ] Haemoglobin 11 g/dL: anaemia grades by WHO — Short FydOeKIETN4 (cat: blood, tags: concept)
